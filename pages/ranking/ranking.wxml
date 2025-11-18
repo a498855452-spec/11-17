@@ -1,0 +1,79 @@
+<!-- pages/ranking/ranking.wxml -->
+<view class="container">
+  <view class="header-bg">
+    <view class="gradient-circle circle-1"></view>
+    <view class="gradient-circle circle-2"></view>
+  </view>
+
+  <view class="ranking-header">
+    <text class="title">积分排行榜</text>
+    <text class="subtitle">看看谁是最强打卡王</text>
+  </view>
+
+  <view class="ranking-list">
+    <!-- 前三名 -->
+    <view class="top-three" wx:if="{{rankingList.length >= 3}}">
+      <view class="top-item second">
+        <view class="rank-badge">2</view>
+        <image class="avatar" src="{{rankingList[1].avatarUrl}}"></image>
+        <view class="user-info">
+          <text class="name">{{rankingList[1].nickName}}</text>
+          <text class="points">{{rankingList[1].points}} 积分</text>
+        </view>
+      </view>
+
+      <view class="top-item first">
+        <view class="rank-badge crown">1</view>
+        <image class="avatar" src="{{rankingList[0].avatarUrl}}"></image>
+        <view class="user-info">
+          <text class="name">{{rankingList[0].nickName}}</text>
+          <text class="points">{{rankingList[0].points}} 积分</text>
+        </view>
+      </view>
+
+      <view class="top-item third">
+        <view class="rank-badge">3</view>
+        <image class="avatar" src="{{rankingList[2].avatarUrl}}"></image>
+        <view class="user-info">
+          <text class="name">{{rankingList[2].nickName}}</text>
+          <text class="points">{{rankingList[2].points}} 积分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 其他排名 -->
+    <view class="other-ranks">
+      <view 
+        class="rank-item {{item.isCurrentUser ? 'current-user' : ''}}" 
+        wx:for="{{rankingList.slice(3)}}" 
+        wx:key="id"
+        wx:for-index="index"
+      >
+        <view class="rank-number">{{index + 4}}</view>
+        <image class="avatar" src="{{item.avatarUrl}}"></image>
+        <view class="user-info">
+          <text class="name">{{item.nickName}}</text>
+          <text class="days">{{item.checkInDays}} 天</text>
+        </view>
+        <view class="points">{{item.points}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前用户排名 -->
+  <view class="current-user-rank" wx:if="{{currentUserRank}}">
+    <view class="rank-card">
+      <view class="rank-info">
+        <text class="rank-label">我的排名</text>
+        <text class="rank-number">#{{currentUserRank.rank}}</text>
+      </view>
+      <view class="user-details">
+        <image class="avatar" src="{{currentUserRank.avatarUrl}}"></image>
+        <view class="info">
+          <text class="name">{{currentUserRank.nickName}}</text>
+          <text class="stats">{{currentUserRank.points}} 积分 · {{currentUserRank.checkInDays}} 天</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "打卡",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f7fa"
+}

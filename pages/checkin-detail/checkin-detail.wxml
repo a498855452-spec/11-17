@@ -1,0 +1,91 @@
+<!-- pages/checkin-detail/checkin-detail.wxml -->
+<view class="container">
+  <!-- 科技感背景 -->
+  <view class="header-bg">
+    <view class="gradient-circle circle-1"></view>
+    <view class="gradient-circle circle-2"></view>
+    <view class="gradient-circle circle-3"></view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 正常内容 -->
+  <view wx:else>
+    <!-- 页面头部 -->
+    <view class="page-header" wx:if="{{rule}}">
+      <view class="header-content">
+        <text class="page-title">{{rule.name}}</text>
+        <text class="page-subtitle">{{rule.description}}</text>
+        <view class="points-display {{rule.points > 0 ? 'positive' : 'negative'}}">
+          <text class="points-value">{{rule.points > 0 ? '+' : ''}}{{rule.points}}</text>
+          <text class="points-label">积分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 错误状态 -->
+    <view class="error-container" wx:else>
+      <image class="error-icon" src="/images/error-icon.png"></image>
+      <text class="error-text">打卡项目不存在</text>
+      <text class="error-desc">请返回重新选择</text>
+      <button class="back-btn" bindtap="onBack">返回</button>
+    </view>
+
+    <!-- 表单区域 -->
+    <view class="form-section" wx:if="{{rule}}">
+      <!-- 描述输入 -->
+      <view class="form-item" wx:if="{{rule.needDescription}}">
+        <text class="form-label">打卡描述</text>
+        <textarea 
+          class="description-input" 
+          placeholder="请输入打卡描述..." 
+          bindinput="onDescriptionInput"
+          value="{{description}}"
+          maxlength="500"
+        ></textarea>
+        <text class="input-tips">* 此项为必填</text>
+      </view>
+
+      <!-- 图片上传 -->
+      <view class="form-item" wx:if="{{rule.needImage}}">
+        <text class="form-label">上传图片</text>
+        <view class="image-uploader">
+          <view 
+            class="image-item" 
+            wx:for="{{images}}" 
+            wx:key="*this"
+          >
+            <image class="uploaded-image" src="{{item}}" mode="aspectFill"></image>
+            <view class="image-remove" bindtap="onRemoveImage" data-index="{{index}}">
+              <text>×</text>
+            </view>
+          </view>
+          <view 
+            class="upload-btn" 
+            bindtap="onChooseImage"
+            wx:if="{{images.length < 3}}"
+          >
+            <image class="upload-icon" src="/images/upload-icon.png"></image>
+            <text>添加图片</text>
+          </view>
+        </view>
+        <text class="input-tips">* 至少上传一张图片</text>
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="submit-section">
+        <button 
+          class="submit-btn {{canSubmit ? 'active' : 'disabled'}}" 
+          bindtap="onSubmit"
+          disabled="{{!canSubmit}}"
+        >
+          <text>确认打卡</text>
+          <text class="points-badge">{{rule.points > 0 ? '+' : ''}}{{rule.points}}积分</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,175 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 科技感背景（优化版） -->
+  <view class="header-bg">
+    <view class="gradient-circle circle-1"></view>
+    <view class="gradient-circle circle-2"></view>
+    <view class="gradient-circle circle-3"></view>
+    <view class="grid-overlay"></view>
+  </view>
+
+  <!-- 登录区域 -->
+  <view class="login-section" wx:if="{{!isLoggedIn}}">
+    <!-- 顶部装饰 - 更紧凑 -->
+    <view class="login-header">
+      <view class="logo">
+        <text class="logo-icon">🚀</text>
+        <text class="logo-text">科技打卡</text>
+      </view>
+      <view class="welcome-text">
+        <text class="welcome-title">欢迎加入科技打卡</text>
+        <text class="welcome-subtitle">记录成长 · 积累积分 · 成就卓越</text>
+      </view>
+    </view>
+
+    <!-- 登录卡片 -->
+    <view class="login-card">
+      <!-- 卡片装饰 -->
+      <view class="card-decoration">
+        <view class="decoration-circle circle-1"></view>
+        <view class="decoration-circle circle-2"></view>
+      </view>
+
+      <!-- 卡片内容 -->
+      <view class="card-content">
+        <!-- 登录按钮组 -->
+        <view class="login-buttons-horizontal">
+          <!-- 修改微信登录按钮，使用 open-type="getUserProfile" -->
+<button 
+  class="login-btn wechat-login" 
+  open-type="getUserProfile"
+  bindgetuserinfo="onWechatLogin"
+>
+  <view class="btn-content-vertical">
+    <view class="btn-icon-wrapper">
+      <text class="btn-icon">💬</text>
+    </view>
+    <view class="btn-text-vertical">
+      <text class="btn-title">微信登录</text>
+      <text class="btn-desc">一键快速登录</text>
+    </view>
+  </view>
+</button>
+          
+          <button class="login-btn upload-login" bindtap="onUploadAvatar">
+            <view class="btn-content-vertical">
+              <view class="btn-icon-wrapper">
+                <text class="btn-icon">📷</text>
+              </view>
+              <view class="btn-text-vertical">
+                <text class="btn-title">上传登录</text>
+                <text class="btn-desc">自定义头像</text>
+              </view>
+            </view>
+          </button>
+        </view>
+
+        <!-- 分割线 -->
+        <view class="divider">
+          <view class="divider-line"></view>
+          <text class="divider-text">特色功能</text>
+          <view class="divider-line"></view>
+        </view>
+
+        <!-- 功能介绍 -->
+        <view class="feature-list">
+          <view class="feature-item">
+            <view class="feature-icon">🎯</view>
+            <view class="feature-text">
+              <text class="feature-title">精准打卡</text>
+              <text class="feature-desc">30+种积分项目，覆盖工作生活方方面面</text>
+            </view>
+          </view>
+          <view class="feature-item">
+            <view class="feature-icon">📊</view>
+            <view class="feature-text">
+              <text class="feature-title">数据统计</text>
+              <text class="feature-desc">实时查看个人成长轨迹和积分变化</text>
+            </view>
+          </view>
+          <view class="feature-item">
+            <view class="feature-icon">🏆</view>
+            <view class="feature-text">
+              <text class="feature-title">荣誉排行</text>
+              <text class="feature-desc">与同事PK，共同进步，争夺月度冠军</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="login-footer">
+      <text class="footer-text">登录即代表同意</text>
+      <text class="footer-link">《用户协议》</text>
+      <text class="footer-link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 已登录的用户界面 -->
+  <view class="user-section" wx:if="{{isLoggedIn}}">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <view class="user-info">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="user-details">
+          <text class="username">{{userInfo.nickName}}</text>
+          <view class="stats">
+            <view class="stat-item">
+              <text class="stat-value">{{userInfo.points || 0}}</text>
+              <text class="stat-label">积分</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-value">{{userInfo.checkInDays || 0}}</text>
+              <text class="stat-label">打卡天数</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 打卡区域 -->
+    <view class="checkin-section">
+      <view class="checkin-card">
+        <view class="checkin-title">今日打卡</view>
+        <view class="checkin-desc">选择打卡项目，积累成长积分</view>
+        
+        <button class="checkin-btn primary" bindtap="goToCheckIn">
+          选择打卡项目
+        </button>
+        
+        <view class="quick-actions">
+          <view class="quick-action" bindtap="quickCheckIn" data-points="10">
+            <view class="action-icon">💡</view>
+            <text class="action-text">关灯关窗</text>
+            <text class="action-points">+10</text>
+          </view>
+          <view class="quick-action" bindtap="quickCheckIn" data-points="30">
+            <view class="action-icon">🏃</view>
+            <text class="action-text">运动打卡</text>
+            <text class="action-points">+30</text>
+          </view>
+          <view class="quick-action" bindtap="quickCheckIn" data-points="10">
+            <view class="action-icon">📚</view>
+            <text class="action-text">学习分享</text>
+            <text class="action-points">+10</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近打卡记录 -->
+    <view class="recent-section" wx:if="{{checkInRecords.length}}">
+      <view class="section-title">
+        <text>最近打卡</text>
+      </view>
+      <view class="records-list">
+        <view class="record-item" wx:for="{{checkInRecords}}" wx:key="date">
+          <view class="record-date">{{item.date}}</view>
+          <view class="record-time">{{item.time}}</view>
+          <view class="record-points">+{{item.points}}积分</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

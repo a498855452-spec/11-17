@@ -1,0 +1,278 @@
+/* pages/checkin/checkin.wxss */
+
+/* 页面基础样式 */
+.checkin-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+/* 页面头部 */
+.page-header {
+  position: relative;
+  height: 240rpx;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  padding: 80rpx 40rpx 40rpx;
+  color: white;
+}
+
+.title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+/* 刷新区域 */
+.refresh-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 40rpx;
+  background: white;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.rule-count {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.refresh-btn {
+  background: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  line-height: 1;
+}
+
+.refresh-btn::after {
+  border: none;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 8rpx solid rgba(102, 126, 234, 0.3);
+  border-top: 8rpx solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 规则内容区域 */
+.rules-content {
+  background: #f5f7fa;
+  min-height: calc(100vh - 340rpx);
+}
+
+.rules-scroll {
+  height: calc(100vh - 340rpx);
+  padding: 0 40rpx 40rpx;
+}
+
+/* 分类区域 */
+.category-section {
+  margin-bottom: 40rpx;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 0 20rpx;
+}
+
+.category-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.category-count {
+  font-size: 24rpx;
+  color: #666;
+  background: #e8f4ff;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+/* 规则列表 */
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 规则卡片 */
+.rule-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.rule-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.rule-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.rule-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  margin-right: 20rpx;
+  line-height: 1.4;
+}
+
+/* 积分徽章 */
+.points-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  min-width: 100rpx;
+  text-align: center;
+}
+
+.points-badge.positive {
+  background: #e8f5e8;
+}
+
+.points-badge.negative {
+  background: #ffe8e8;
+}
+
+.points-text {
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.points-badge.positive .points-text {
+  color: #52c41a;
+}
+
+.points-badge.negative .points-text {
+  color: #ff4d4f;
+}
+
+/* 规则描述 */
+.rule-description {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 24rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 规则标签 */
+.rule-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.tag {
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+.limit-tag {
+  background: #f0f7ff;
+  color: #1890ff;
+}
+
+.image-tag {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.desc-tag {
+  background: #fff7e6;
+  color: #fa8c16;
+}
+
+/* 规则底部 */
+.rule-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.rule-type {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+.rule-type.bonus {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.rule-type.penalty {
+  background: #fff2f0;
+  color: #ff4d4f;
+}
+
+.tap-hint {
+  font-size: 22rpx;
+  color: #999;
+}

@@ -1,0 +1,60 @@
+<!-- pages/checkin/checkin.wxml -->
+<view class="checkin-page">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="title">选择打卡项目</text>
+      <text class="subtitle">选择你要打卡的项目</text>
+    </view>
+  </view>
+
+  <!-- 刷新区域 -->
+  <view class="refresh-area">
+    <text class="rule-count">当前显示: {{rules.length}}/36 个规则</text>
+    <button class="refresh-btn" bindtap="onReLoadRules" size="mini">刷新规则</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 规则列表 -->
+  <view wx:else class="rules-content">
+    <scroll-view class="rules-scroll" scroll-y>
+      <!-- 按分类显示规则 -->
+      <view wx:for="{{categories}}" wx:for-item="categoryRules" wx:for-index="categoryName" wx:key="categoryName" class="category-section">
+        <view class="category-header">
+          <text class="category-name">{{categoryName}}</text>
+          <text class="category-count">{{categoryRules.length}}项</text>
+        </view>
+        
+        <view class="rules-list">
+          <view wx:for="{{categoryRules}}" wx:for-item="rule" wx:key="id" class="rule-card" bindtap="onRuleTap" data-rule="{{rule}}">
+            <view class="rule-top">
+              <text class="rule-name">{{rule.name}}</text>
+              <view class="points-badge {{rule.points > 0 ? 'positive' : 'negative'}}">
+                <text class="points-text">{{rule.points > 0 ? '+' : ''}}{{rule.points}}分</text>
+              </view>
+            </view>
+            
+            <text class="rule-description">{{rule.description}}</text>
+            
+            <view class="rule-tags">
+              <text wx:if="{{rule.dailyLimit}}" class="tag limit-tag">每日{{rule.dailyLimit}}次</text>
+              <text wx:if="{{rule.needImage}}" class="tag image-tag">需图片</text>
+              <text wx:if="{{rule.needDescription}}" class="tag desc-tag">需描述</text>
+            </view>
+            
+            <view class="rule-bottom">
+              <text class="rule-type {{rule.type}}">{{rule.type === 'bonus' ? '加分' : '扣分'}}</text>
+              <text class="tap-hint">点击打卡</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

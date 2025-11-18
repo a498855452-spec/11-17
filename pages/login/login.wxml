@@ -1,0 +1,35 @@
+<!-- pages/login/login.wxml -->
+<view class="login-container">
+  <view class="login-header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="title">莹睿科技打卡</text>
+    <text class="subtitle">请先登录以使用打卡功能</text>
+  </view>
+  
+  <view class="login-buttons">
+    <!-- 主要登录按钮 -->
+    <button 
+      class="login-btn wechat-btn" 
+      bindtap="onWechatLogin"
+      loading="{{isLoginLoading}}"
+      disabled="{{isLoginLoading}}"
+    >
+      <image class="btn-icon" src="/images/wechat-icon.png"></image>
+      微信一键登录
+    </button>
+    
+    <!-- 备用登录按钮 -->
+    <button 
+      class="login-btn quick-btn" 
+      bindtap="onQuickLogin"
+      loading="{{isLoginLoading}}"
+      disabled="{{isLoginLoading}}"
+    >
+      快速体验
+    </button>
+  </view>
+  
+  <view class="debug-info" wx:if="{{false}}">
+    <text>调试信息: 请检查 Console</text>
+  </view>
+</view>
